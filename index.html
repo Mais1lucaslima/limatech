@@ -73,6 +73,15 @@ section{padding:72px 0}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .chip{padding:12px 22px;border-radius:999px;border:2px solid var(--chip);font-weight:500}
 .chip.on{background:var(--p);border-color:var(--p);color:#0A0A0F;font-weight:600}
+.cli{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cl{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;transition:border-color .15s}
+a.cl:hover{border-color:var(--p)}
+.cl .av{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#1C1530;color:var(--p3);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px}
+a.cl .av{background:var(--p);color:#0A0A0F}
+.cl b{display:block;font-size:16px;line-height:1.25}
+.cl small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.cl em{display:block;font-style:normal;color:var(--p3);font-size:13px;font-weight:600;margin-top:6px}
+.sec-title .kicker{margin-bottom:10px}
 .faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
 summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -91,7 +100,7 @@ footer a{color:var(--p3)}
 @media (max-width:860px){
  .hero .grid{grid-template-columns:1fr}
  .phone{margin:0 auto}
- .pain,.steps,.feat{grid-template-columns:1fr}
+ .pain,.steps,.feat,.cli{grid-template-columns:1fr}
  section{padding:56px 0}
  header .btn span{display:none}
 }
@@ -122,7 +131,7 @@ footer a{color:var(--p3)}
      <a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20do%20card%C3%A1pio%20digital%20da%20Lima%20Tech." target="_blank" rel="noopener">Quero ver uma demonstração</a>
      <a class="btn ghost" href="#como-funciona">Como funciona</a>
     </div>
-    <p class="note">WhatsApp: (93) 98123-4423 · Atendimento online para todo o Brasil</p>
+    <p class="note"><a href="#clientes" style="color:var(--p3);font-weight:600;text-decoration:none">12 lanchonetes e restaurantes já usam →</a><br>WhatsApp: (93) 98123-4423 · Atendimento online para todo o Brasil</p>
    </div>
    <div class="phone" aria-label="Exemplo do painel de pedidos">
     <div class="top"><b>Painel de pedidos</b><span class="pill">● Online</span></div>
@@ -175,6 +184,27 @@ footer a{color:var(--p3)}
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Cardápio sempre atualizado</h3><p>Acabou um item? Marca como esgotado na hora e ninguém pede o que não tem.</p></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Painel no celular</h3><p>Pedidos do dia, faturamento e ticket médio na palma da mão.</p></div>
    </div>
+  </div>
+ </section>
+
+ <section id="clientes">
+  <div class="wrap">
+   <div class="sec-title"><span class="kicker">Clientes</span><h2>Quem já vende com a Lima Tech</h2><p>Lanchonetes, hamburguerias, pizzarias e restaurantes que já têm cardápio digital feito por nós.</p></div>
+   <div class="cli">
+    <a class="cl" href="https://meucardapiodigital.github.io/conexao/" target="_blank" rel="noopener"><span class="av">LC</span><span><b>Lanche Conexão Sabor</b><small>Lanchonete · Cardápio + painel de pedidos</small><em>Ver cardápio ↗</em></span></a>
+    <a class="cl" href="https://meucardapiodigital.github.io/comercialdmae/" target="_blank" rel="noopener"><span class="av">CD</span><span><b>Comercial D'Mãe</b><small>Comida caseira · Cardápio do dia e delivery</small><em>Ver cardápio ↗</em></span></a>
+    <div class="cl"><span class="av">PG</span><span><b>Pizza Gigante do Chefe</b><small>Pizzaria · Cardápio + sistema de pedidos</small></span></div>
+    <div class="cl"><span class="av">TC</span><span><b>The Chef Hamburgueria</b><small>Hamburgueria · Cardápio digital</small></span></div>
+    <div class="cl"><span class="av">KB</span><span><b>Kayrós Burger</b><small>Hamburgueria · Cardápio digital</small></span></div>
+    <div class="cl"><span class="av">ML</span><span><b>Macaxeira Lanches e Pizzaria</b><small>Lanchonete e pizzaria · Cardápio digital</small></span></div>
+    <div class="cl"><span class="av">PA</span><span><b>Pizza Artesanal Paulistana</b><small>Pizzaria · Cardápio digital</small></span></div>
+    <div class="cl"><span class="av">ER</span><span><b>Eliete Restaurante &amp; Lanchonete</b><small>Restaurante e lanchonete · Cardápio digital</small></span></div>
+    <div class="cl"><span class="av">MR</span><span><b>Morena's Restaurante</b><small>Restaurante · Cardápio digital</small></span></div>
+    <div class="cl"><span class="av">CN</span><span><b>Cozinha da Nay</b><small>Comida caseira · Cardápio digital</small></span></div>
+    <div class="cl"><span class="av">CS</span><span><b>Comercial Souza</b><small>Delivery · Cardápio digital</small></span></div>
+    <div class="cl"><span class="av">CP</span><span><b>Café do Pyetro</b><small>Cafeteria · Cardápio digital</small></span></div>
+   </div>
+   <div style="text-align:center;margin-top:32px"><a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Vi%20os%20clientes%20da%20Lima%20Tech%20e%20quero%20um%20card%C3%A1pio%20assim%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o meu também</a></div>
   </div>
  </section>
 
