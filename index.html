@@ -5,109 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lima Tech | Cardápio digital para lanchonetes e restaurantes</title>
 <meta name="description" content="Cardápio digital com pedidos direto no WhatsApp, QR Code nas mesas e NFC para lanchonetes, hamburguerias, pizzarias e restaurantes. Fale com a Lima Tech.">
+<meta property="og:title" content="Lima Tech | Cardápio digital">
+<meta property="og:description" content="O cliente pede sozinho e o pedido chega pronto no seu WhatsApp.">
+<meta property="og:image" content="img/conexao-sabor.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0A0F;--card:#17121F;--line:#2A2140;--chip:#3B2F5C;--p:#8B5CF6;--p2:#6D28D9;--p3:#A78BFA;--txt:#FFFFFF;--muted:#C7CDD4}
+:root{--bg:#07060C;--card:#130F1D;--line:#2A2140;--chip:#3B2F5C;--p:#8B5CF6;--p2:#6D28D9;--p3:#A78BFA;--cy:#67E8F9;--txt:#FFFFFF;--muted:#C7CDD4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--p);color:#0A0A0F;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,background .15s}
-.btn:hover{background:var(--p3);transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--txt);border:2px solid var(--chip)}
-.btn.ghost:hover{border-color:var(--p);background:transparent}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--p);color:#0A0A0F;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 1px #A78BFA55,0 10px 40px -8px #8B5CF6aa;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff88 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #A78BFA,0 16px 50px -6px #8B5CF6}
+.btn.ghost{background:#ffffff08;color:var(--txt);border:1px solid #ffffff22;box-shadow:none;backdrop-filter:blur(8px)}
+.btn.ghost::after{display:none}
 .btn svg{width:22px;height:22px}
-header{position:sticky;top:0;z-index:10;background:rgba(10,10,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(7,6,12,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .word{font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:1;font-weight:700;letter-spacing:-.04em}
 .word .i{position:relative;display:inline-block}
-.word .i::after{content:"";position:absolute;left:50%;top:.02em;width:.2em;height:.2em;margin-left:-.1em;border-radius:.05em;background:var(--p)}
+.word .i::after{content:"";position:absolute;left:50%;top:.02em;width:.2em;height:.2em;margin-left:-.1em;border-radius:.05em;background:var(--p);box-shadow:0 0 10px var(--p)}
 .word .tag{display:inline-block;vertical-align:middle;margin-left:.18em;font-size:.36em;letter-spacing:.04em;padding:.18em .5em .22em;border-radius:999px;background:var(--p);color:#0A0A0F}
 header .btn{min-height:44px;font-size:15px;padding:0 18px}
-.hero{padding:72px 0 56px}
-.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.kicker{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--p3);text-transform:uppercase;margin-bottom:18px}
-.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02}
-.hero h1 span{color:var(--p3)}
-.hero p.lead{font-size:19px;color:var(--muted);margin:20px 0 30px;max-width:540px}
+
+/* ===== HERO 3D ===== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 80px;overflow:hidden;isolation:isolate}
+.wall{position:absolute;inset:-20% -30%;z-index:-3;perspective:1200px;pointer-events:none}
+.wall .tilt{position:absolute;inset:0;transform:rotateX(58deg) rotateZ(-18deg) translateY(-8%);transform-style:preserve-3d;display:flex;flex-direction:column;gap:22px;opacity:.55}
+.row-m{display:flex;gap:22px;width:max-content;animation:marq 60s linear infinite}
+.row-m.r2{animation-direction:reverse;animation-duration:70s}
+.row-m.r3{animation-duration:80s}
+.row-m img{width:300px;height:262px;object-fit:cover;object-position:top;border-radius:22px;border:1px solid #A78BFA44;box-shadow:0 0 40px -10px #8B5CF6}
+@keyframes marq{to{transform:translateX(-50%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 70% 60% at 30% 45%,#07060Cee 0%,#07060Cbb 45%,#07060C55 75%,transparent),linear-gradient(to bottom,#07060C 0%,transparent 18%,transparent 70%,#07060C 100%)}
+.grid-floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;z-index:-1;transform:perspective(600px) rotateX(62deg);background-image:linear-gradient(#8B5CF655 1px,transparent 1px),linear-gradient(90deg,#8B5CF655 1px,transparent 1px);background-size:60px 60px;animation:floor 4s linear infinite;mask-image:linear-gradient(to top,#000 10%,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%)}
+@keyframes floor{to{background-position:0 60px}}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--p3);text-transform:uppercase;margin-bottom:18px;padding:7px 14px;border-radius:999px;border:1px solid #A78BFA44;background:#8B5CF614;backdrop-filter:blur(6px)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 10px #4ADE80;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1}
+.holo-text{background:linear-gradient(100deg,#C4B5FD,#67E8F9,#F0ABFC,#A78BFA,#C4B5FD);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 6s linear infinite}
+@keyframes holo{to{background-position:300% 0}}
+.hero p.lead{font-size:19px;color:var(--muted);margin:22px 0 32px;max-width:540px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.note{margin-top:16px;font-size:14px;color:var(--muted)}
-.phone{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:22px;max-width:380px;margin-left:auto}
-.phone .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.phone .top b{font-size:15px}
-.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#1E3A2A;color:#86EFAC}
-.order{background:#FFFBF5;color:#1A1A1A;border-radius:18px;padding:16px;border:3px solid var(--p)}
-.order .row{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}
-.order .id{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
-.order .obs{background:#FEF3C7;border-radius:8px;padding:6px 10px;font-size:13px;margin:10px 0}
-.order .total{border-top:1px dashed #ccc;margin-top:10px;padding-top:8px;font-weight:700}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.stats div{background:#1C1530;border-radius:14px;padding:12px}
-.stats small{display:block;color:var(--muted);font-size:12px}
-.stats strong{font-size:18px}
-section{padding:72px 0}
-.sec-title{text-align:center;max-width:720px;margin:0 auto 44px}
-.sec-title h2{font-size:clamp(30px,4vw,44px);line-height:1.08}
+.trust{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:14px;color:var(--muted)}
+.faces{display:flex}
+.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 18%;border:2px solid var(--bg);margin-left:-10px;background:#111}
+.faces img:first-child{margin-left:0}
+.trust b{color:#fff}
+
+/* phone 3D */
+.stage{position:relative;height:620px;perspective:1400px;display:grid;place-items:center}
+.ring{position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid #67E8F955;transform:rotateX(75deg);animation:spin 14s linear infinite;box-shadow:0 0 40px #67E8F933 inset}
+.ring.r2{width:420px;height:420px;border-color:#A78BFA66;animation-duration:10s;animation-direction:reverse}
+.ring.r3{width:620px;height:620px;border-style:dashed;border-color:#8B5CF633;animation-duration:22s}
+@keyframes spin{to{transform:rotateX(75deg) rotateZ(360deg)}}
+.beam{position:absolute;bottom:40px;width:260px;height:360px;background:linear-gradient(to top,#67E8F944,transparent);clip-path:polygon(35% 100%,65% 100%,100% 0,0 0);filter:blur(6px);animation:flick 3s ease-in-out infinite}
+@keyframes flick{50%{opacity:.55}}
+.phone3d{position:relative;width:290px;height:560px;border-radius:44px;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(8deg);animation:float 6s ease-in-out infinite;transition:transform .2s}
+@keyframes float{50%{translate:0 -16px}}
+.phone3d .body{position:absolute;inset:0;border-radius:44px;background:linear-gradient(145deg,#2A2140,#0E0B16);box-shadow:0 0 0 2px #A78BFA66,0 40px 80px -20px #000,0 0 80px -10px #8B5CF6aa;padding:12px}
+.phone3d .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0B0912}
+.phone3d .screen img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .6s}
+.phone3d .screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff07 0 2px,transparent 2px 4px);pointer-events:none}
+.phone3d .glare{position:absolute;inset:0;border-radius:44px;background:linear-gradient(115deg,transparent 35%,#ffffff22 48%,transparent 60%);pointer-events:none}
+.chip3d{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;background:#130F1Dcc;border:1px solid #A78BFA55;backdrop-filter:blur(10px);box-shadow:0 12px 40px -10px #000,0 0 30px -12px #8B5CF6;font-size:14px;font-weight:600;white-space:nowrap;animation:float 5s ease-in-out infinite}
+.chip3d svg{width:26px;height:26px;color:var(--cy);flex:none}
+.chip3d small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.c1{top:70px;left:-10px;animation-delay:-1s}
+.c2{top:250px;right:-20px;animation-delay:-2.5s}
+.c3{bottom:90px;left:0;animation-delay:-3.5s}
+
+/* sections */
+section{padding:96px 0;position:relative}
+.sec-title{text-align:center;max-width:760px;margin:0 auto 52px}
+.sec-title h2{font-size:clamp(32px,4.4vw,50px);line-height:1.05}
 .sec-title p{color:var(--muted);font-size:18px;margin:14px 0 0}
-.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.pain div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
-.pain h3{font-size:20px;margin-bottom:8px}
-.pain p{margin:0;color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{background:var(--card);border-radius:24px;padding:28px}
-.step.hi{background:var(--p);color:#0A0A0F}
-.step .n{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:var(--p)}
-.step.hi .n{color:#0A0A0F}
-.step h3{font-size:22px;margin:10px 0 6px}
+.reveal{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* clientes 3D */
+#clientes{overflow:hidden}
+#clientes::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,#8B5CF633,transparent 70%);pointer-events:none}
+.cli{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1600px}
+.card3d{position:relative;border-radius:26px;transform-style:preserve-3d;transition:transform .15s ease-out;text-decoration:none;display:block;--rx:0deg;--ry:0deg;--mx:50%;--my:50%;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.card3d .frame{position:relative;border-radius:26px;padding:1px;background:conic-gradient(from var(--a,0deg),#8B5CF6,#67E8F9,#F0ABFC,#8B5CF6);animation:spinb 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spinb{to{--a:360deg}}
+.card3d .in{position:relative;border-radius:25px;overflow:hidden;background:var(--card)}
+.card3d .shot{position:relative;aspect-ratio:877/600;overflow:hidden}
+.card3d .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(1.02);transition:transform .6s}
+.card3d:hover .shot img{transform:scale(1.08)}
+.card3d .shot::before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,#67E8F90c 0 2px,transparent 2px 5px);mix-blend-mode:screen;pointer-events:none}
+.card3d .shot::after{content:"";position:absolute;left:0;right:0;height:40%;top:-40%;z-index:3;background:linear-gradient(to bottom,transparent,#67E8F933,transparent);animation:scan 4s linear infinite;pointer-events:none}
+@keyframes scan{to{top:110%}}
+.card3d .holo{position:absolute;inset:0;z-index:4;border-radius:25px;background:radial-gradient(circle at var(--mx) var(--my),#ffffff33,transparent 45%),linear-gradient(125deg,transparent 30%,#F0ABFC22 45%,#67E8F922 55%,transparent 70%);mix-blend-mode:overlay;opacity:0;transition:opacity .3s;pointer-events:none}
+.card3d:hover .holo{opacity:1}
+.card3d .meta{position:relative;z-index:5;padding:18px 20px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateZ(40px)}
+.card3d b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.2}
+.card3d small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.card3d .go{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0A0A0F;background:var(--p);padding:8px 12px;border-radius:999px}
+.card3d .ok{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#86EFAC;background:#1E3A2A;padding:6px 10px;border-radius:999px}
+.badge{position:absolute;top:14px;left:14px;z-index:6;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:#07060Ccc;border:1px solid #67E8F955;color:var(--cy);backdrop-filter:blur(6px)}
+
+/* other blocks */
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.glass{background:linear-gradient(160deg,#ffffff0d,#ffffff03);border:1px solid #ffffff14;border-radius:24px;padding:28px;backdrop-filter:blur(10px)}
+.pain h3{font-size:21px;margin-bottom:8px}
+.pain p,.feat p{margin:0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{position:relative;border-radius:26px;padding:30px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.step.hi{background:linear-gradient(150deg,#8B5CF6,#6D28D9);color:#0A0A0F;border:0;box-shadow:0 20px 60px -20px #8B5CF6}
+.step .n{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;line-height:1;background:linear-gradient(180deg,#A78BFA,#8B5CF600);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step.hi .n{background:linear-gradient(180deg,#0A0A0F,#0A0A0F33);-webkit-background-clip:text;background-clip:text}
+.step h3{font-size:22px;margin:12px 0 6px}
 .step p{margin:0;color:var(--muted)}
 .step.hi p{color:#1C1230}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feat div{border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.feat svg{width:34px;height:34px;color:var(--p3)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat .glass{display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
+.feat .glass:hover{transform:translateY(-6px);border-color:#A78BFA66}
+.feat svg{width:36px;height:36px;color:var(--cy);filter:drop-shadow(0 0 10px #67E8F988)}
 .feat h3{font-size:19px}
-.feat p{margin:0;color:var(--muted);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.chip{padding:12px 22px;border-radius:999px;border:2px solid var(--chip);font-weight:500}
+.chip{padding:12px 22px;border-radius:999px;border:1px solid var(--chip);font-weight:500;background:#ffffff06}
 .chip.on{background:var(--p);border-color:var(--p);color:#0A0A0F;font-weight:600}
-.cli{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cl{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;transition:border-color .15s}
-a.cl:hover{border-color:var(--p)}
-.cl .av{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#1C1530;color:var(--p3);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px}
-a.cl .av{background:var(--p);color:#0A0A0F}
-.cl b{display:block;font-size:16px;line-height:1.25}
-.cl small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
-.cl em{display:block;font-style:normal;color:var(--p3);font-size:13px;font-weight:600;margin-top:6px}
-.sec-title .kicker{margin-bottom:10px}
-.faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
 summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::after{content:"+";color:var(--p3);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);margin:12px 0 0}
-.final{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:56px 32px;text-align:center}
-.final h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05}
-.final h2 span{color:var(--p3)}
+.final{position:relative;border-radius:36px;padding:64px 32px;text-align:center;overflow:hidden;border:1px solid #A78BFA44;background:radial-gradient(ellipse at 50% 0%,#8B5CF655,transparent 60%),var(--card)}
+.final::before{content:"";position:absolute;inset:-50% -10% auto;height:200%;background:conic-gradient(from 0deg,transparent,#67E8F922,transparent 30%);animation:spin2 10s linear infinite;pointer-events:none}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.final>*{position:relative}
+.final h2{font-size:clamp(32px,4.6vw,54px);line-height:1.05}
 .final p{color:var(--muted);font-size:18px;margin:16px auto 28px;max-width:560px}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer a{color:var(--p3)}
-.float{position:fixed;right:18px;bottom:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.float{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 0 #25D36688;animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 18px #25D36600}}
 .float svg{width:32px;height:32px;color:#fff}
-@media (max-width:860px){
+@media (max-width:960px){
  .hero .grid{grid-template-columns:1fr}
- .phone{margin:0 auto}
- .pain,.steps,.feat,.cli{grid-template-columns:1fr}
- section{padding:56px 0}
- header .btn span{display:none}
+ .stage{height:540px}
+ .cli{grid-template-columns:repeat(2,1fr)}
 }
+@media (max-width:680px){
+ .pain,.steps,.feat,.cli{grid-template-columns:1fr}
+ section{padding:64px 0}
+ header .btn span{display:none}
+ .stage{height:500px;transform:scale(.88)}
+ .c2{right:-6px}
+ .row-m img{width:200px;height:175px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header>
+<header id="top">
  <div class="wrap">
   <a class="logo" href="#" aria-label="Lima Tech">
    <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="28" fill="#17121F" stroke="#2A2140" stroke-width="2"/><rect x="40" y="26" width="16" height="68" rx="8" fill="#FFFFFF"/><rect x="64" y="26" width="18" height="18" rx="5" fill="#8B5CF6"/><rect x="66" y="52" width="14" height="42" rx="7" fill="#FFFFFF"/></svg>
@@ -122,103 +190,108 @@ footer a{color:var(--p3)}
 
 <main>
  <section class="hero">
+  <div class="wall" aria-hidden="true"><div class="tilt">
+   <div class="row-m"><img src="img/conexao-sabor.jpg" alt=""><img src="img/pizza-gigante-do-chefe.jpg" alt=""><img src="img/the-chef.jpg" alt=""><img src="img/kayros-burger.jpg" alt=""><img src="img/cozinha-da-nay.jpg" alt=""><img src="img/eliete.jpg" alt=""><img src="img/conexao-sabor.jpg" alt=""><img src="img/pizza-gigante-do-chefe.jpg" alt=""><img src="img/the-chef.jpg" alt=""><img src="img/kayros-burger.jpg" alt=""><img src="img/cozinha-da-nay.jpg" alt=""><img src="img/eliete.jpg" alt=""></div>
+   <div class="row-m r2"><img src="img/macaxeira-lanches.jpg" alt=""><img src="img/morenas.jpg" alt=""><img src="img/comercial-dmae.jpg" alt=""><img src="img/pizza-artesanal-paulistana.jpg" alt=""><img src="img/cafe-do-pyetro.jpg" alt=""><img src="img/comercial-souza.jpg" alt=""><img src="img/macaxeira-lanches.jpg" alt=""><img src="img/morenas.jpg" alt=""><img src="img/comercial-dmae.jpg" alt=""><img src="img/pizza-artesanal-paulistana.jpg" alt=""><img src="img/cafe-do-pyetro.jpg" alt=""><img src="img/comercial-souza.jpg" alt=""></div>
+   <div class="row-m r3"><img src="img/the-chef.jpg" alt=""><img src="img/cozinha-da-nay.jpg" alt=""><img src="img/conexao-sabor.jpg" alt=""><img src="img/morenas.jpg" alt=""><img src="img/pizza-gigante-do-chefe.jpg" alt=""><img src="img/kayros-burger.jpg" alt=""><img src="img/the-chef.jpg" alt=""><img src="img/cozinha-da-nay.jpg" alt=""><img src="img/conexao-sabor.jpg" alt=""><img src="img/morenas.jpg" alt=""><img src="img/pizza-gigante-do-chefe.jpg" alt=""><img src="img/kayros-burger.jpg" alt=""></div>
+  </div></div>
+  <div class="grid-floor" aria-hidden="true"></div>
   <div class="wrap grid">
    <div>
-    <span class="kicker">Cardápio digital para lanchonetes e restaurantes</span>
-    <h1>O cliente pede sozinho. <span>O pedido chega pronto no seu WhatsApp.</span></h1>
+    <span class="kicker"><i></i>Cardápio digital para lanchonetes e restaurantes</span>
+    <h1>O cliente pede sozinho. <span class="holo-text">O pedido chega pronto no seu WhatsApp.</span></h1>
     <p class="lead">Chega de responder mensagem por mensagem, anotar pedido no papel e perder venda na correria. Com a Lima Tech seu restaurante fica organizado, do pedido à entrega.</p>
     <div class="ctas">
      <a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20do%20card%C3%A1pio%20digital%20da%20Lima%20Tech." target="_blank" rel="noopener">Quero ver uma demonstração</a>
-     <a class="btn ghost" href="#como-funciona">Como funciona</a>
+     <a class="btn ghost" href="#clientes">Ver clientes</a>
     </div>
-    <p class="note"><a href="#clientes" style="color:var(--p3);font-weight:600;text-decoration:none">12 lanchonetes e restaurantes já usam →</a><br>WhatsApp: (93) 98123-4423 · Atendimento online para todo o Brasil</p>
+    <a class="trust" href="#clientes" style="text-decoration:none">
+     <span class="faces"><img src="img/conexao-sabor.jpg" alt=""><img src="img/the-chef.jpg" alt=""><img src="img/pizza-gigante-do-chefe.jpg" alt=""><img src="img/eliete.jpg" alt=""></span>
+     <span><b>12 lanchonetes e restaurantes</b> já vendem com a Lima Tech<br>Atendimento online para todo o Brasil</span>
+    </a>
    </div>
-   <div class="phone" aria-label="Exemplo do painel de pedidos">
-    <div class="top"><b>Painel de pedidos</b><span class="pill">● Online</span></div>
-    <div class="order">
-     <div class="row"><span class="id">#4741</span><span>Entrega · agora</span></div>
-     <div class="row"><span>2x X-Salada</span><span>R$ 18,00</span></div>
-     <div class="row"><span>1x Refrigerante 1 L</span><span>R$ 12,00</span></div>
-     <div class="obs">Obs.: sem cebola, por favor</div>
-     <div class="row"><span>Taxa de entrega</span><span>R$ 5,00</span></div>
-     <div class="row total"><span>Total · Pix</span><span>R$ 35,00</span></div>
+   <div class="stage" aria-hidden="true">
+    <div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div>
+    <div class="beam"></div>
+    <div class="phone3d" id="phone">
+     <div class="body"><div class="screen"><img id="phoneImg" src="img/conexao-sabor.jpg" alt=""></div></div>
+     <div class="glare"></div>
     </div>
-    <div class="stats">
-     <div><small>Pedidos hoje</small><strong>Automático</strong></div>
-     <div><small>Status pro cliente</small><strong>Em tempo real</strong></div>
-    </div>
-   </div>
-  </div>
- </section>
-
- <section>
-  <div class="wrap">
-   <div class="sec-title"><h2>Seu delivery está assim?</h2></div>
-   <div class="pain">
-    <div><h3>Pedido se perdendo no Zap</h3><p>Enquanto você responde um cliente, chegam outras mensagens e alguém fica sem resposta.</p></div>
-    <div><h3>Comanda de papel</h3><p>Pedido anotado errado, item esquecido e cozinha sem saber o que preparar primeiro.</p></div>
-    <div><h3>Cliente perguntando "cadê?"</h3><p>Sem status do pedido, o cliente liga, manda mensagem e a equipe para tudo pra responder.</p></div>
-   </div>
-  </div>
- </section>
-
- <section id="como-funciona">
-  <div class="wrap">
-   <div class="sec-title"><h2>Como funciona</h2><p>Simples pro cliente, organizado pra você.</p></div>
-   <div class="steps">
-    <div class="step"><div class="n">01</div><h3>O cliente abre o cardápio</h3><p>Pelo link no Instagram e no WhatsApp, pelo QR Code na mesa ou aproximando o celular (NFC).</p></div>
-    <div class="step"><div class="n">02</div><h3>Monta o pedido sozinho</h3><p>Escolhe os itens, coloca observações, endereço ou número da mesa e a forma de pagamento.</p></div>
-    <div class="step hi"><div class="n">03</div><h3>Você recebe pronto</h3><p>O pedido cai no painel com alerta e o cliente acompanha o status até a entrega.</p></div>
-   </div>
-  </div>
- </section>
-
- <section>
-  <div class="wrap">
-   <div class="sec-title"><h2>Tudo o que seu restaurante precisa</h2></div>
-   <div class="feat">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><h3>Delivery organizado</h3><p>Pedido chega com itens, endereço, taxa de entrega e pagamento. Nada de digitar.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3z"/><path d="M17.5 20.5H21v-3.5"/></svg><h3>Pedido na mesa</h3><p>QR Code ou NFC na mesa: o cliente pede sem esperar o garçom.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><h3>Impressão automática</h3><p>O pedido pode sair direto na impressora da cozinha.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Status em tempo real</h3><p>Recebido, em preparo, saiu para entrega: o cliente vê tudo pelo celular.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Cardápio sempre atualizado</h3><p>Acabou um item? Marca como esgotado na hora e ninguém pede o que não tem.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Painel no celular</h3><p>Pedidos do dia, faturamento e ticket médio na palma da mão.</p></div>
+    <div class="chip3d c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Novo pedido #4741<small>2x X-Salada · R$ 35,00</small></span></div>
+    <div class="chip3d c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M9 10h4"/></svg><span>Saiu para entrega<small>Cliente acompanhando</small></span></div>
+    <div class="chip3d c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3z"/><path d="M17.5 20.5H21v-3.5"/></svg><span>Mesa 05 pediu<small>Pelo QR Code</small></span></div>
    </div>
   </div>
  </section>
 
  <section id="clientes">
   <div class="wrap">
-   <div class="sec-title"><span class="kicker">Clientes</span><h2>Quem já vende com a Lima Tech</h2><p>Lanchonetes, hamburguerias, pizzarias e restaurantes que já têm cardápio digital feito por nós.</p></div>
+   <div class="sec-title reveal"><span class="kicker">Clientes</span><h2>Quem já vende com a <span class="holo-text">Lima Tech</span></h2><p>Lanchonetes, hamburguerias, pizzarias e restaurantes que já têm cardápio digital feito por nós.</p></div>
    <div class="cli">
-    <a class="cl" href="https://meucardapiodigital.github.io/conexao/" target="_blank" rel="noopener"><span class="av">LC</span><span><b>Lanche Conexão Sabor</b><small>Lanchonete · Cardápio + painel de pedidos</small><em>Ver cardápio ↗</em></span></a>
-    <a class="cl" href="https://meucardapiodigital.github.io/comercialdmae/" target="_blank" rel="noopener"><span class="av">CD</span><span><b>Comercial D'Mãe</b><small>Comida caseira · Cardápio do dia e delivery</small><em>Ver cardápio ↗</em></span></a>
-    <div class="cl"><span class="av">PG</span><span><b>Pizza Gigante do Chefe</b><small>Pizzaria · Cardápio + sistema de pedidos</small></span></div>
-    <div class="cl"><span class="av">TC</span><span><b>The Chef Hamburgueria</b><small>Hamburgueria · Cardápio digital</small></span></div>
-    <div class="cl"><span class="av">KB</span><span><b>Kayrós Burger</b><small>Hamburgueria · Cardápio digital</small></span></div>
-    <div class="cl"><span class="av">ML</span><span><b>Macaxeira Lanches e Pizzaria</b><small>Lanchonete e pizzaria · Cardápio digital</small></span></div>
-    <div class="cl"><span class="av">PA</span><span><b>Pizza Artesanal Paulistana</b><small>Pizzaria · Cardápio digital</small></span></div>
-    <div class="cl"><span class="av">ER</span><span><b>Eliete Restaurante &amp; Lanchonete</b><small>Restaurante e lanchonete · Cardápio digital</small></span></div>
-    <div class="cl"><span class="av">MR</span><span><b>Morena's Restaurante</b><small>Restaurante · Cardápio digital</small></span></div>
-    <div class="cl"><span class="av">CN</span><span><b>Cozinha da Nay</b><small>Comida caseira · Cardápio digital</small></span></div>
-    <div class="cl"><span class="av">CS</span><span><b>Comercial Souza</b><small>Delivery · Cardápio digital</small></span></div>
-    <div class="cl"><span class="av">CP</span><span><b>Café do Pyetro</b><small>Cafeteria · Cardápio digital</small></span></div>
+    <a class="card3d reveal" href="https://meucardapiodigital.github.io/conexao/" target="_blank" rel="noopener"><div class="frame"><div class="in"><span class="badge">Ao vivo</span><div class="shot"><img src="img/conexao-sabor.jpg" alt="Cardápio do Lanche Conexão Sabor" loading="lazy"></div><div class="meta"><span><b>Lanche Conexão Sabor</b><small>Lanchonete · Cardápio + painel</small></span><span class="go">Ver ↗</span></div><div class="holo"></div></div></div></a>
+    <a class="card3d reveal" href="https://meucardapiodigital.github.io/comercialdmae/" target="_blank" rel="noopener"><div class="frame"><div class="in"><span class="badge">Ao vivo</span><div class="shot"><img src="img/comercial-dmae.jpg" alt="Cardápio do Comercial D'Mãe" loading="lazy"></div><div class="meta"><span><b>Comercial D'Mãe</b><small>Comida caseira · Cardápio do dia</small></span><span class="go">Ver ↗</span></div><div class="holo"></div></div></div></a>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/pizza-gigante-do-chefe.jpg" alt="Cardápio da Pizza Gigante do Chefe" loading="lazy"></div><div class="meta"><span><b>Pizza Gigante do Chefe</b><small>Pizzaria · Cardápio + pedidos</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/the-chef.jpg" alt="Cardápio da The Chef Hamburgueria" loading="lazy"></div><div class="meta"><span><b>The Chef Hamburgueria</b><small>Hamburgueria · Santarém</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/kayros-burger.jpg" alt="Cardápio da Kayrós Burger" loading="lazy"></div><div class="meta"><span><b>Kayrós Burger</b><small>Hamburgueria · Combos e churrasco</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/macaxeira-lanches.jpg" alt="Cardápio da Macaxeira Lanches" loading="lazy"></div><div class="meta"><span><b>Macaxeira Lanches</b><small>Lanches e pizzaria</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/pizza-artesanal-paulistana.jpg" alt="Cardápio da Pizza Artesanal Paulistana" loading="lazy"></div><div class="meta"><span><b>Pizza Artesanal Paulistana</b><small>Pizzaria · Delivery</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/eliete.jpg" alt="Cardápio do Eliete Restaurante e Lanchonete" loading="lazy"></div><div class="meta"><span><b>Eliete Restaurante &amp; Lanchonete</b><small>Restaurante · Santarém</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/morenas.jpg" alt="Cardápio do Morena's Restaurante" loading="lazy"></div><div class="meta"><span><b>Morena's Restaurante</b><small>Comida caseira · Delivery</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/cozinha-da-nay.jpg" alt="Cardápio da Cozinha da Nay" loading="lazy"></div><div class="meta"><span><b>Cozinha da Nay</b><small>Marmitas · Comida caseira</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/comercial-souza.jpg" alt="Cardápio do Comercial Souza" loading="lazy"></div><div class="meta"><span><b>Comercial Souza</b><small>Mercado e açougue · Delivery</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
+    <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/cafe-do-pyetro.jpg" alt="Cardápio do Café do Pyetro" loading="lazy"></div><div class="meta"><span><b>Café do Pyetro</b><small>Café regional</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
    </div>
-   <div style="text-align:center;margin-top:32px"><a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Vi%20os%20clientes%20da%20Lima%20Tech%20e%20quero%20um%20card%C3%A1pio%20assim%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o meu também</a></div>
+   <div style="text-align:center;margin-top:44px" class="reveal"><a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Vi%20os%20clientes%20da%20Lima%20Tech%20e%20quero%20um%20card%C3%A1pio%20assim%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o meu também</a></div>
   </div>
  </section>
 
  <section>
   <div class="wrap">
-   <div class="sec-title"><h2>Serviços da Lima Tech</h2><p>Além do cardápio digital, cuidamos da divulgação do seu negócio.</p></div>
-   <div class="chips"><span class="chip on">Cardápio digital</span><span class="chip">QR Code nas mesas</span><span class="chip">Aproximação (NFC)</span><span class="chip">Flyers</span><span class="chip">Vídeos</span><span class="chip">Design gráfico</span></div>
+   <div class="sec-title reveal"><h2>Seu delivery está assim?</h2></div>
+   <div class="pain">
+    <div class="glass reveal"><h3>Pedido se perdendo no Zap</h3><p>Enquanto você responde um cliente, chegam outras mensagens e alguém fica sem resposta.</p></div>
+    <div class="glass reveal"><h3>Comanda de papel</h3><p>Pedido anotado errado, item esquecido e cozinha sem saber o que preparar primeiro.</p></div>
+    <div class="glass reveal"><h3>Cliente perguntando "cadê?"</h3><p>Sem status do pedido, o cliente liga, manda mensagem e a equipe para tudo pra responder.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="como-funciona">
+  <div class="wrap">
+   <div class="sec-title reveal"><h2>Como funciona</h2><p>Simples pro cliente, organizado pra você.</p></div>
+   <div class="steps">
+    <div class="step reveal"><div class="n">01</div><h3>O cliente abre o cardápio</h3><p>Pelo link no Instagram e no WhatsApp, pelo QR Code na mesa ou aproximando o celular (NFC).</p></div>
+    <div class="step reveal"><div class="n">02</div><h3>Monta o pedido sozinho</h3><p>Escolhe os itens, coloca observações, endereço ou número da mesa e a forma de pagamento.</p></div>
+    <div class="step hi reveal"><div class="n">03</div><h3>Você recebe pronto</h3><p>O pedido cai no painel com alerta e o cliente acompanha o status até a entrega.</p></div>
+   </div>
   </div>
  </section>
 
  <section>
   <div class="wrap">
-   <div class="sec-title"><h2>Perguntas frequentes</h2></div>
-   <div class="faq">
+   <div class="sec-title reveal"><h2>Tudo o que seu restaurante precisa</h2></div>
+   <div class="feat">
+    <div class="glass reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><h3>Delivery organizado</h3><p>Pedido chega com itens, endereço, taxa de entrega e pagamento. Nada de digitar.</p></div>
+    <div class="glass reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3z"/><path d="M17.5 20.5H21v-3.5"/></svg><h3>Pedido na mesa</h3><p>QR Code ou NFC na mesa: o cliente pede sem esperar o garçom.</p></div>
+    <div class="glass reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><h3>Impressão automática</h3><p>O pedido pode sair direto na impressora da cozinha.</p></div>
+    <div class="glass reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Status em tempo real</h3><p>Recebido, em preparo, saiu para entrega: o cliente vê tudo pelo celular.</p></div>
+    <div class="glass reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Cardápio sempre atualizado</h3><p>Acabou um item? Marca como esgotado na hora e ninguém pede o que não tem.</p></div>
+    <div class="glass reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Painel no celular</h3><p>Pedidos do dia, faturamento e ticket médio na palma da mão.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <div class="sec-title reveal"><h2>Serviços da Lima Tech</h2><p>Além do cardápio digital, cuidamos da divulgação do seu negócio.</p></div>
+   <div class="chips reveal"><span class="chip on">Cardápio digital</span><span class="chip">QR Code nas mesas</span><span class="chip">Aproximação (NFC)</span><span class="chip">Flyers</span><span class="chip">Vídeos</span><span class="chip">Design gráfico</span></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <div class="sec-title reveal"><h2>Perguntas frequentes</h2></div>
+   <div class="faq reveal">
     <details><summary>Funciona para lanchonete pequena?</summary><p>Sim. O sistema foi pensado para lanchonetes, hamburguerias, pizzarias, açaiterias e restaurantes de todos os tamanhos.</p></details>
     <details><summary>Meu cliente precisa baixar algum aplicativo?</summary><p>Não. O cardápio abre direto no navegador do celular, pelo link, QR Code ou aproximação.</p></details>
     <details><summary>Preciso entender de tecnologia?</summary><p>Não. A Lima Tech monta o cardápio com você e mostra como usar o painel.</p></details>
@@ -230,11 +303,11 @@ footer a{color:var(--p3)}
 
  <section>
   <div class="wrap">
-   <div class="final">
-    <h2>Quer esse sistema <span>no seu restaurante?</span></h2>
+   <div class="final reveal">
+    <h2>Quer esse sistema <span class="holo-text">no seu restaurante?</span></h2>
     <p>Fale com a Lima Tech e veja o cardápio digital funcionando antes de decidir.</p>
     <a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20do%20card%C3%A1pio%20digital%20da%20Lima%20Tech." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
-    <p class="note" style="margin:16px 0 0">(93) 98123-4423</p>
+    <p style="margin:16px 0 0;font-size:14px">(93) 98123-4423</p>
    </div>
   </div>
  </section>
@@ -250,5 +323,26 @@ footer a{color:var(--p3)}
 <a class="float" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Lima%20Tech%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
 </a>
+
+<script>
+(function(){
+ var hdr=document.getElementById('top');
+ addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>20)},{passive:true});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+ var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(fine){
+  document.querySelectorAll('.card3d').forEach(function(c){
+   c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*16)+'deg');c.style.setProperty('--rx',((.5-y)*14)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+   c.addEventListener('mouseleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+  });
+  var ph=document.getElementById('phone'),st=document.querySelector('.stage');
+  st.style.pointerEvents='auto';
+  addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;ph.style.transform='rotateY('+(-18+x*22)+'deg) rotateX('+(8-y*14)+'deg)'},{passive:true});
+ }
+ var shots=['conexao-sabor','the-chef','pizza-gigante-do-chefe','kayros-burger','cozinha-da-nay','eliete','macaxeira-lanches','morenas','pizza-artesanal-paulistana','comercial-dmae','cafe-do-pyetro','comercial-souza'],k=0,pi=document.getElementById('phoneImg');
+ setInterval(function(){k=(k+1)%shots.length;pi.style.opacity=0;setTimeout(function(){pi.src='img/'+shots[k]+'.jpg';pi.style.opacity=1},500)},3200);
+})();
+</script>
 </body>
 </html>
