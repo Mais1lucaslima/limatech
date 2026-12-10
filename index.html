@@ -6,7 +6,7 @@
 <title>Cardápio Digital para Lanchonete, Pizzaria e Restaurante | Lima Tech</title>
 <link rel="canonical" href="https://mais1lucaslima.github.io/limatech/">
 <meta name="keywords" content="cardápio digital, cardápio digital para lanchonete, cardápio digital para restaurante, cardápio digital whatsapp, cardápio online, qr code cardápio, sistema de pedidos delivery, Lima Tech, Limatech">
-<meta name="description" content="Cardápio digital com pedidos direto no WhatsApp, QR Code nas mesas e NFC para lanchonetes, hamburguerias, pizzarias e restaurantes. Fale com a Lima Tech.">
+<meta name="description" content="Mais de 200 negócios atendidos. Cardápio digital com pedidos direto no WhatsApp, QR Code nas mesas e NFC para lanchonetes, hamburguerias, pizzarias e restaurantes. Fale com a Lima Tech.">
 <meta property="og:title" content="Lima Tech | Cardápio digital">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Lima Tech","alternateName":["Limatech","Lima Tech Cardápio Digital"],"url":"https://mais1lucaslima.github.io/limatech/","description":"Cardápio digital com pedidos direto no WhatsApp, QR Code nas mesas e sistema de pedidos para delivery de lanchonetes, pizzarias, hamburguerias e restaurantes.","telephone":"+55 93 98123-4423","areaServed":"BR","sameAs":["https://www.facebook.com/limatech.br","https://www.instagram.com/limatechbr/"]}</script>
 <meta property="og:description" content="O cliente pede sozinho e o pedido chega pronto no seu WhatsApp.">
@@ -161,6 +161,29 @@ footer a{color:var(--p3)}
 .float{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 0 #25D36688;animation:ping 2.2s infinite}
 @keyframes ping{70%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 18px #25D36600}}
 .float svg{width:32px;height:32px;color:#fff}
+
+/* vídeos */
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.vid{border-radius:26px;padding:1px;background:linear-gradient(160deg,#A78BFA66,#67E8F933,#ffffff10)}
+.vid .in{border-radius:25px;overflow:hidden;background:var(--card);height:100%;display:flex;flex-direction:column}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.vid .meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vid b{font-family:'Space Grotesk',sans-serif;font-size:18px}
+.vid small{color:var(--muted);font-size:14px;flex:1}
+.vid a.lk{color:var(--p3);font-weight:600;font-size:14px;text-decoration:none}
+.vid a.lk:hover{text-decoration:underline}
+.vfeat{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center;margin:0 auto 64px;max-width:980px}
+.vfeat video{width:100%;aspect-ratio:9/16;border-radius:30px;background:#000;box-shadow:0 0 0 1px #A78BFA66,0 30px 80px -20px #8B5CF6aa;display:block}
+.vfeat h3{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin-bottom:14px}
+.vfeat p{color:var(--muted);font-size:18px;margin:0 0 24px}
+.big200{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:-20px auto 44px}
+.big200 strong{font-family:'Space Grotesk',sans-serif;font-size:clamp(64px,10vw,110px);line-height:1;letter-spacing:-.04em}
+.big200 span{font-size:19px;color:var(--muted);max-width:320px}
+@media (max-width:600px){.big200{flex-direction:column;text-align:center;gap:8px}}
+.more{text-align:center;color:var(--muted);margin:30px 0 0;font-size:16px}
+.card3d .shot video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+@media (max-width:960px){.vids{grid-template-columns:repeat(2,1fr)}.vfeat{grid-template-columns:1fr;text-align:center;max-width:420px}}
+@media (max-width:520px){.vids{grid-template-columns:1fr;max-width:340px;margin:0 auto}}
 @media (max-width:960px){
  .hero .grid{grid-template-columns:1fr}
  .stage{height:540px}
@@ -203,14 +226,14 @@ footer a{color:var(--p3)}
    <div>
     <span class="kicker"><i></i>Cardápio digital para lanchonetes e restaurantes</span>
     <h1>Cardápio digital: o cliente pede sozinho. <span class="holo-text">O pedido chega pronto no seu WhatsApp.</span></h1>
-    <p class="lead">Chega de responder mensagem por mensagem, anotar pedido no papel e perder venda na correria. Com a Lima Tech seu restaurante fica organizado, do pedido à entrega.</p>
+    <p class="lead">Chega de responder mensagem por mensagem, anotar pedido no papel e perder venda na correria. Com a Lima Tech seu restaurante fica organizado, do pedido à entrega, e vende mais sem contratar ninguém.</p>
     <div class="ctas">
      <a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20do%20card%C3%A1pio%20digital%20da%20Lima%20Tech." target="_blank" rel="noopener">Quero ver uma demonstração</a>
-     <a class="btn ghost" href="#clientes">Ver clientes</a>
+     <a class="btn ghost" href="#videos">▶ Ver trabalhos reais</a>
     </div>
     <a class="trust" href="#clientes" style="text-decoration:none">
      <span class="faces"><img src="img/conexao-sabor.jpg" alt=""><img src="img/the-chef.jpg" alt=""><img src="img/pizza-gigante-do-chefe.jpg" alt=""><img src="img/eliete.jpg" alt=""></span>
-     <span><b>12 lanchonetes e restaurantes</b> já vendem com a Lima Tech<br>Atendimento online para todo o Brasil</span>
+     <span><b>+200 negócios já atendidos</b> pela Lima Tech<br>Atendimento online para todo o Brasil</span>
     </a>
    </div>
    <div class="stage" aria-hidden="true">
@@ -227,10 +250,31 @@ footer a{color:var(--p3)}
   </div>
  </section>
 
+ <section id="videos">
+  <div class="wrap">
+   <div class="sec-title reveal"><span class="kicker"><i></i>Trabalhos reais</span><h2>Veja funcionando em <span class="holo-text">lanchonetes de verdade</span></h2><p>Cardápios e vídeos que a Lima Tech já entregou. Dá o play e imagine o seu negócio aqui.</p></div>
+   <div class="vfeat reveal">
+    <video src="videos/divulgacao.mp4" poster="videos/divulgacao.jpg" controls playsinline preload="metadata"></video>
+    <div><h3>Seu WhatsApp não para de apitar?</h3><p>Em 1 minuto e meio você vê como o cardápio digital acaba com a bagunça: o cliente pede sozinho e o pedido chega pronto na cozinha, com alarme.</p><a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Vi%20o%20v%C3%ADdeo%20da%20Lima%20Tech%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero uma demonstração grátis</a></div>
+   </div>
+   <div class="vids">
+    <article class="vid reveal"><div class="in"><video src="videos/hotburg.mp4" poster="videos/hotburg.jpg" controls playsinline preload="metadata"></video><div class="meta"><b>Hot Burguer</b><small>Hamburgueria e hot dogs · cardápio com a cara da marca e vídeo de divulgação.</small><a class="lk" href="https://meucardapiodigital.github.io/hotburguer/" target="_blank" rel="noopener">Abrir o cardápio ↗</a></div></div></article>
+    <article class="vid reveal"><div class="in"><video src="videos/trindade.mp4" poster="videos/trindade.jpg" controls playsinline preload="metadata"></video><div class="meta"><b>Lanche Trindade</b><small>Combos, sanduíches, pizzas e grill · pedido com localização e pagamento.</small><a class="lk" href="https://meucardapiodigital.github.io/lanchetrindade/" target="_blank" rel="noopener">Abrir o cardápio ↗</a></div></div></article>
+    <article class="vid reveal"><div class="in"><video src="videos/paiva.mp4" poster="videos/paiva.jpg" controls playsinline preload="metadata"></video><div class="meta"><b>Lanche Paiva</b><small>Tutorial narrado: o cliente escolhe adicionais e envia direto pra cozinha.</small><a class="lk" href="https://meucardapiodigital.github.io/lanchepaiva/" target="_blank" rel="noopener">Abrir o cardápio ↗</a></div></div></article>
+    <article class="vid reveal"><div class="in"><video src="videos/sistema.mp4" poster="videos/sistema.jpg" controls playsinline preload="metadata"></video><div class="meta"><b>O sistema por dentro</b><small>Painel de pedidos, lucro do dia e você mesmo edita preço, foto, bairros e taxas.</small><a class="lk" href="#como-funciona">Como funciona ↓</a></div></div></article>
+   </div>
+   <div style="text-align:center;margin-top:44px" class="reveal"><a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Vi%20os%20v%C3%ADdeos%20da%20Lima%20Tech%20e%20quero%20um%20card%C3%A1pio%20assim%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um desses pro meu negócio</a></div>
+  </div>
+ </section>
+
  <section id="clientes">
   <div class="wrap">
    <div class="sec-title reveal"><span class="kicker">Clientes</span><h2>Quem já vende com a <span class="holo-text">Lima Tech</span></h2><p>Lanchonetes, hamburguerias, pizzarias e restaurantes que já têm cardápio digital feito por nós.</p></div>
+   <div class="big200 reveal"><strong class="holo-text">+200</strong><span>negócios já atendidos com cardápio digital, vídeos, flyers e design. Alguns deles:</span></div>
    <div class="cli">
+    <a class="card3d reveal" href="https://meucardapiodigital.github.io/hotburguer/" target="_blank" rel="noopener"><div class="frame"><div class="in"><span class="badge">Ao vivo</span><div class="shot"><video src="videos/hotburg.mp4#t=4" poster="videos/hotburg-card.jpg" muted playsinline preload="metadata" aria-label="Cardápio do Hot Burguer"></video></div><div class="meta"><span><b>Hot Burguer</b><small>Hamburgueria · Cardápio + painel + vídeo</small></span><span class="go">Ver ↗</span></div><div class="holo"></div></div></div></a>
+    <a class="card3d reveal" href="https://meucardapiodigital.github.io/lanchetrindade/" target="_blank" rel="noopener"><div class="frame"><div class="in"><span class="badge">Ao vivo</span><div class="shot"><video src="videos/trindade.mp4#t=4" poster="videos/trindade-card.jpg" muted playsinline preload="metadata" aria-label="Cardápio do Lanche Trindade"></video></div><div class="meta"><span><b>Lanche Trindade</b><small>Lanchonete · Cardápio + painel + vídeo</small></span><span class="go">Ver ↗</span></div><div class="holo"></div></div></div></a>
+    <a class="card3d reveal" href="https://meucardapiodigital.github.io/lanchepaiva/" target="_blank" rel="noopener"><div class="frame"><div class="in"><span class="badge">Ao vivo</span><div class="shot"><video src="videos/paiva.mp4#t=4" poster="videos/paiva-card.jpg" muted playsinline preload="metadata" aria-label="Cardápio do Lanche Paiva"></video></div><div class="meta"><span><b>Lanche Paiva</b><small>Lanchonete · Cardápio + painel + tutorial</small></span><span class="go">Ver ↗</span></div><div class="holo"></div></div></div></a>
     <a class="card3d reveal" href="https://meucardapiodigital.github.io/conexao/" target="_blank" rel="noopener"><div class="frame"><div class="in"><span class="badge">Ao vivo</span><div class="shot"><img src="img/conexao-sabor.jpg" alt="Cardápio do Lanche Conexão Sabor" loading="lazy"></div><div class="meta"><span><b>Lanche Conexão Sabor</b><small>Lanchonete · Cardápio + painel</small></span><span class="go">Ver ↗</span></div><div class="holo"></div></div></div></a>
     <a class="card3d reveal" href="https://meucardapiodigital.github.io/comercialdmae/" target="_blank" rel="noopener"><div class="frame"><div class="in"><span class="badge">Ao vivo</span><div class="shot"><img src="img/comercial-dmae.jpg" alt="Cardápio do Comercial D'Mãe" loading="lazy"></div><div class="meta"><span><b>Comercial D'Mãe</b><small>Comida caseira · Cardápio do dia</small></span><span class="go">Ver ↗</span></div><div class="holo"></div></div></div></a>
     <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/pizza-gigante-do-chefe.jpg" alt="Cardápio da Pizza Gigante do Chefe" loading="lazy"></div><div class="meta"><span><b>Pizza Gigante do Chefe</b><small>Pizzaria · Cardápio + pedidos</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
@@ -244,7 +288,8 @@ footer a{color:var(--p3)}
     <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/comercial-souza.jpg" alt="Cardápio do Comercial Souza" loading="lazy"></div><div class="meta"><span><b>Comercial Souza</b><small>Mercado e açougue · Delivery</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
     <div class="card3d reveal"><div class="frame"><div class="in"><div class="shot"><img src="img/cafe-do-pyetro.jpg" alt="Cardápio do Café do Pyetro" loading="lazy"></div><div class="meta"><span><b>Café do Pyetro</b><small>Café regional</small></span><span class="ok">● Cliente</span></div><div class="holo"></div></div></div></div>
    </div>
-   <div style="text-align:center;margin-top:44px" class="reveal"><a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Vi%20os%20clientes%20da%20Lima%20Tech%20e%20quero%20um%20card%C3%A1pio%20assim%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o meu também</a></div>
+   <p class="more reveal">…e mais de 200 lanchonetes, restaurantes e comércios atendidos.</p>
+   <div style="text-align:center;margin-top:32px" class="reveal"><a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Vi%20os%20clientes%20da%20Lima%20Tech%20e%20quero%20um%20card%C3%A1pio%20assim%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o meu também</a></div>
   </div>
  </section>
 
@@ -298,6 +343,7 @@ footer a{color:var(--p3)}
     <details><summary>Funciona para lanchonete pequena?</summary><p>Sim. O sistema foi pensado para lanchonetes, hamburguerias, pizzarias, açaiterias e restaurantes de todos os tamanhos.</p></details>
     <details><summary>Meu cliente precisa baixar algum aplicativo?</summary><p>Não. O cardápio abre direto no navegador do celular, pelo link, QR Code ou aproximação.</p></details>
     <details><summary>Preciso entender de tecnologia?</summary><p>Não. A Lima Tech monta o cardápio com você e mostra como usar o painel.</p></details>
+    <details><summary>Posso mudar preços e itens depois?</summary><p>Sim. Pelo painel você troca preço, nome, foto, bairros e taxas de entrega quando quiser.</p></details>
     <details><summary>Atende minha cidade?</summary><p>Sim. O atendimento é 100% online, para todo o Brasil.</p></details>
     <details><summary>Quanto custa?</summary><p>Depende do tamanho do cardápio e dos recursos que você quer. Chama no WhatsApp que a gente monta um orçamento pro seu negócio.</p></details>
    </div>
@@ -307,8 +353,8 @@ footer a{color:var(--p3)}
  <section>
   <div class="wrap">
    <div class="final reveal">
-    <h2>Quer esse sistema <span class="holo-text">no seu restaurante?</span></h2>
-    <p>Fale com a Lima Tech e veja o cardápio digital funcionando antes de decidir.</p>
+    <h2>Seu restaurante pode ser <span class="holo-text">o próximo vídeo aqui.</span></h2>
+    <p>Junte-se aos mais de 200 negócios atendidos pela Lima Tech. Chame no WhatsApp e veja o cardápio digital funcionando antes de decidir.</p>
     <a class="btn" href="https://wa.me/5593981234423?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20do%20card%C3%A1pio%20digital%20da%20Lima%20Tech." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
     <p style="margin:16px 0 0;font-size:14px">(93) 98123-4423</p>
    </div>
@@ -343,6 +389,11 @@ footer a{color:var(--p3)}
   st.style.pointerEvents='auto';
   addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;ph.style.transform='rotateY('+(-18+x*22)+'deg) rotateX('+(8-y*14)+'deg)'},{passive:true});
  }
+ document.querySelectorAll('.vid video,.vfeat video,.card3d .shot video').forEach(function(v){
+  var hide=function(){var c=v.closest('.vid,.vfeat,.card3d');if(c)c.style.display='none'};if(v.error)hide();v.addEventListener('error',hide,true);
+  v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v&&!o.paused)o.pause()})});
+ });
+ document.querySelectorAll('.card3d .shot video').forEach(function(v){var c=v.closest('.card3d');c.addEventListener('mouseenter',function(){var p=v.play();if(p&&p.catch)p.catch(function(){})});c.addEventListener('mouseleave',function(){v.pause()})});
  var shots=['conexao-sabor','the-chef','pizza-gigante-do-chefe','kayros-burger','cozinha-da-nay','eliete','macaxeira-lanches','morenas','pizza-artesanal-paulistana','comercial-dmae','cafe-do-pyetro','comercial-souza'],k=0,pi=document.getElementById('phoneImg');
  setInterval(function(){k=(k+1)%shots.length;pi.style.opacity=0;setTimeout(function(){pi.src='img/'+shots[k]+'.jpg';pi.style.opacity=1},500)},3200);
 })();
